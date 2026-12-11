@@ -1,0 +1,584 @@
+@import "tailwindcss";
+
+/* Drive Tailwind's `dark:` variant from the `.dark` class on <html> (set by
+   ThemeContext) instead of the OS media query, so all dark styling follows the
+   in-app theme toggle consistently. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --foreground-rgb: 17, 24, 39;
+  --background-rgb: 249, 250, 251;
+}
+
+html {
+  font-size: 13px;
+}
+
+/* Professional Font Variables */
+:root {
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --font-cairo: 'Cairo', 'Segoe UI', 'Arial', 'Tahoma', sans-serif;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background-color: rgb(var(--background-rgb));
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  direction: rtl;
+}
+
+[dir="ltr"] {
+  direction: ltr;
+}
+
+/* Professional Arabic Font - Cairo */
+[dir="rtl"] body,
+[dir="rtl"] * {
+  font-family: var(--font-cairo) !important;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  letter-spacing: 0;
+}
+
+/* Professional English Font - Inter */
+[dir="ltr"] body,
+[dir="ltr"] * {
+  font-family: var(--font-inter) !important;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  letter-spacing: -0.01em;
+}
+
+/* Number formatting for financial data */
+.number,
+[data-number] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* Headings with professional typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+/* Professional button text */
+button,
+.btn {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+[dir="rtl"] button,
+[dir="rtl"] .btn {
+  letter-spacing: 0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+  }
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.2s ease-out;
+  }
+
+.fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.zoom-in-95 {
+  animation: zoomIn 0.2s ease-out;
+}
+
+.duration-200 {
+  animation-duration: 200ms;
+}
+
+/* Focus styles */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Modal animations */
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Custom Animations for Landing Page */
+@keyframes gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient 3s ease infinite;
+}
+
+/* Smooth Scrolling with Enhanced Behavior */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Enhanced Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #3b82f6, #6366f1);
+  border-radius: 6px;
+  border: 2px solid #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #2563eb, #4f46e5);
+}
+
+/* Professional Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  33% {
+    transform: translateY(-20px) translateX(10px);
+  }
+  66% {
+    transform: translateY(10px) translateX(-10px);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  33% {
+    transform: translateY(15px) translateX(-15px);
+  }
+  66% {
+    transform: translateY(-10px) translateX(15px);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(-50px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) translateY(0);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fade-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+/* Animation Classes */
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.6s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.5s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.animate-fade-in-left {
+  animation: fade-in-left 0.6s ease-out forwards;
+}
+
+.animate-draw-line {
+  animation: draw-line 1s ease-out forwards;
+}
+
+/* Delayed Animation Variants */
+.animate-fade-in-up-delayed {
+  animation: fade-in-up 0.8s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up-delayed-2 {
+  animation: fade-in-up 0.8s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up-delayed-3 {
+  animation: fade-in-up 0.8s ease-out 0.6s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up-delayed-4 {
+  animation: fade-in-up 0.8s ease-out 0.8s forwards;
+  opacity: 0;
+}
+
+/* Performance Optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* Shimmer Effect Animation */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Amount Display Styles for Large Numbers */
+.amount-large {
+  font-size: clamp(1rem, 3vw, 2rem);
+  line-height: 1.2;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount-container {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.amount-compact {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+/* Responsive amount sizing */
+.amount-responsive {
+  font-size: clamp(0.875rem, 2vw, 1.5rem);
+}
+
+.amount-responsive-lg {
+  font-size: clamp(1rem, 3vw, 2rem);
+}
+
+.amount-responsive-xl {
+  font-size: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* ==========================================================================
+   Dark mode
+   --------------------------------------------------------------------------
+   The app was built with hardcoded light utility classes (bg-white, text-
+   gray-900, ...) and no `dark:` variants. Rather than edit every component,
+   this layer remaps the common NEUTRAL utilities when <html> has `.dark`.
+   `.dark .<utility>` has higher specificity than the single-class utility,
+   so these win without !important (except gradient CSS vars).
+
+   Deliberately NOT remapped: `text-white`, `border-white`, colored accents
+   (blue/indigo/emerald/...-500+), and already-dark slate-800/900 surfaces —
+   those are used on colored hero panels that should stay as-is.
+   ========================================================================== */
+.dark {
+  --foreground-rgb: 226, 232, 240; /* slate-200 text */
+  --background-rgb: 11, 18, 32;     /* deep slate page bg */
+  color-scheme: dark;
+}
+
+/* Surfaces (light -> dark) */
+.dark .bg-white { background-color: #151d2e; }
+.dark .bg-gray-50 { background-color: #0f1626; }
+.dark .bg-gray-100 { background-color: #1b2436; }
+.dark .bg-gray-200 { background-color: #232e44; }
+.dark .bg-gray-300 { background-color: #2c3850; }
+.dark .bg-white\/95 { background-color: rgba(21, 29, 46, 0.95); }
+.dark .bg-white\/90 { background-color: rgba(21, 29, 46, 0.9); }
+.dark .bg-white\/80 { background-color: rgba(21, 29, 46, 0.8); }
+.dark .bg-white\/70 { background-color: rgba(21, 29, 46, 0.7); }
+.dark .bg-white\/60 { background-color: rgba(21, 29, 46, 0.6); }
+
+/* Text (dark -> light) */
+.dark .text-gray-900,
+.dark .text-slate-900 { color: #f1f5f9; }
+.dark .text-gray-800 { color: #e6ecf5; }
+.dark .text-gray-700 { color: #d3dbe8; }
+.dark .text-gray-600 { color: #b2bece; }
+.dark .text-gray-500 { color: #94a3b8; }
+.dark .text-gray-400 { color: #7d8ba3; }
+
+/* Borders */
+.dark .border-gray-100 { border-color: #1f2a3d; }
+.dark .border-gray-200 { border-color: #26334a; }
+.dark .border-gray-300 { border-color: #33425c; }
+
+/* Rings + divides (cards / tables) */
+.dark .ring-gray-100 { --tw-ring-color: #26334a; }
+.dark .ring-gray-200 { --tw-ring-color: #33425c; }
+.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]) { border-color: #1f2a3d; }
+.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]) { border-color: #26334a; }
+
+/* Form fields */
+.dark input::placeholder,
+.dark textarea::placeholder { color: #64748b; }
+.dark input,
+.dark textarea,
+.dark select { color: #e6ecf5; }
+
+/* Common hover states */
+.dark .hover\:bg-white:hover { background-color: #1b2436; }
+.dark .hover\:bg-gray-50:hover { background-color: #1b2436; }
+.dark .hover\:bg-gray-100:hover { background-color: #232e44; }
+.dark .hover\:bg-gray-200:hover { background-color: #2c3850; }
+.dark .hover\:text-gray-900:hover { color: #f1f5f9; }
+.dark .hover\:text-gray-700:hover { color: #d3dbe8; }
+
+/* Light gradient cards -> dark (gradient CSS vars need !important to beat
+   the utility that also sets them) */
+.dark .from-white { --tw-gradient-from: #151d2e !important; }
+.dark .via-white { --tw-gradient-via: #151d2e !important; }
+.dark .to-white { --tw-gradient-to: #151d2e !important; }
+.dark .from-gray-50 { --tw-gradient-from: #0f1626 !important; }
+.dark .via-gray-50 { --tw-gradient-via: #0f1626 !important; }
+.dark .to-gray-50 { --tw-gradient-to: #0f1626 !important; }
+.dark .to-gray-100 { --tw-gradient-to: #1b2436 !important; }
+
+/* Semantic tinted backgrounds (status cards / chips): keep the hue but as a
+   subtle translucent tint over dark, so the colored text on them stays legible. */
+.dark .bg-blue-50 { background-color: rgba(59, 130, 246, 0.13); }
+.dark .bg-blue-100 { background-color: rgba(59, 130, 246, 0.18); }
+.dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.13); }
+.dark .bg-indigo-100 { background-color: rgba(99, 102, 241, 0.18); }
+.dark .bg-sky-50 { background-color: rgba(14, 165, 233, 0.13); }
+.dark .bg-cyan-50 { background-color: rgba(6, 182, 212, 0.13); }
+.dark .bg-teal-50 { background-color: rgba(20, 184, 166, 0.13); }
+.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.13); }
+.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.18); }
+.dark .bg-green-50 { background-color: rgba(34, 197, 94, 0.13); }
+.dark .bg-green-100 { background-color: rgba(34, 197, 94, 0.18); }
+.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.13); }
+.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.18); }
+.dark .bg-orange-50 { background-color: rgba(249, 115, 22, 0.13); }
+.dark .bg-yellow-50 { background-color: rgba(234, 179, 8, 0.13); }
+.dark .bg-red-50 { background-color: rgba(239, 68, 68, 0.13); }
+.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.13); }
+.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.18); }
+.dark .bg-purple-50 { background-color: rgba(168, 85, 247, 0.13); }
+.dark .bg-purple-100 { background-color: rgba(168, 85, 247, 0.18); }
+.dark .bg-pink-50 { background-color: rgba(236, 72, 153, 0.13); }
+
+/* Soften heavy light-mode shadows on dark surfaces */
+.dark .shadow-lg,
+.dark .shadow-xl,
+.dark .shadow-2xl { --tw-shadow-color: rgba(0, 0, 0, 0.5); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6); }
